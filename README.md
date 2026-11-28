@@ -28,6 +28,30 @@ My work from the higher-level programming track at Holberton School. The parts w
 - `python-serialization/`: basic serialization, pickle, CSV, and XML.
 - `javascript-warm_up/` and `javascript-dom_manipulation/`: Node.js and browser JavaScript exercises.
 
+## How the auth flow works
+
+```mermaid
+sequenceDiagram
+    participant C as Client
+    participant A as Flask API
+    C->>A: POST /login with username and password
+    A->>A: check_password_hash
+    alt wrong credentials
+        A-->>C: 401 Invalid credentials
+    else correct
+        A-->>C: 200 with access_token
+    end
+    C->>A: GET /admin-only with Bearer token
+    A->>A: read identity from the token and look up its role
+    alt role is admin
+        A-->>C: 200 Admin Access: Granted
+    else any other role
+        A-->>C: 403 Admin access required
+    end
+```
+
+A missing, invalid, expired, or revoked token stops the request before the route runs and returns a 401.
+
 ## Tech stack
 
 - Python 3, Flask, Jinja2, Flask-HTTPAuth, Flask-JWT-Extended, Werkzeug
