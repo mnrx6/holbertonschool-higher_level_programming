@@ -1,0 +1,6 @@
+Flask
+Flask-HTTPAuth
+Flask-JWT-Extended
+requests
+SQLAlchemy
+mysqlclient
